@@ -1,0 +1,14 @@
+<svg width="140" height="40" viewBox="0 0 140 40" xmlns="http://www.w3.org/2000/svg">
+  <!-- Monogram box -->
+  <rect x="0" y="0" width="40" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="2"></rect>
+
+  <!-- Monogram letter -->
+  <text x="12" y="28" font-size="20" font-family="Inter, system-ui, sans-serif" font-weight="700" fill="currentColor">
+    H
+  </text>
+
+  <!-- Initials -->
+  <text x="56" y="28" font-size="24" font-family="Inter, system-ui, sans-serif" font-weight="700" letter-spacing="2" fill="currentColor">
+    HL
+  </text>
+</svg>
