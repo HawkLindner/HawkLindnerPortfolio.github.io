@@ -10,4 +10,4 @@ npm run dev
 Need to have npm installed through node
 
 
-56:35 in vid
+1:01:18 on vid

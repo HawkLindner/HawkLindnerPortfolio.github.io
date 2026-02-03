@@ -119,11 +119,32 @@ button:focus-visible {
 }
 .star {
   position: absolute;
-  background-color: white;
+  background: white;
   border-radius: 9999px;
 }
+
 .meteor {
   position: absolute;
-  background: linear-gradient(to right, white, transparent);
+  height: 2px;
   border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(255,255,255,1), rgba(255,255,255,0));
+  transform: rotate(-45deg);
+  opacity: 0;
+  animation-name: meteor-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes meteor-fall {
+  0% {
+    transform: translate(0, 0) rotate(-45deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(700px, 700px) rotate(-45deg);
+    opacity: 0;
+  }
 }
