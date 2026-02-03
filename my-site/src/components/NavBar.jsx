@@ -1,23 +1,55 @@
-import logo from "/src/assets/DSC_0377.JPG";
+import logo from "./Photos/PumpkinPic.jpg";
 
-import { userState } from 'react';
-import "./NavBar.css";
 
-export default function NavBar() {
-    const {open, setOpen} = userState (false);
-    
+import { useEffect, useState } from "react";
+
+function getInitialTheme() {
+  const saved = localStorage.getItem("theme");
+  if (saved === "light" || saved === "dark") return saved;
+
+  // Default to user's system preference
+  return window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+}
+
+export default function Navbar() {
+  const [theme, setTheme] = useState(getInitialTheme);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  function toggleTheme() {
+    setTheme((t) => (t === "dark" ? "light" : "dark"));
+  }
+
   return (
     <nav className="navbar">
-      <div className="navbar__logo">
-        <img src={logo} alt="Logo" className="logo"   />
+      <a href="#top" className="brand">
+        <img src={logo} alt="Hawk Lindner logo" className="logo" />
+        <span className="brand-name">Hawk</span>
+      </a>
 
-        <ul>
-            <li><a href = "#Projects">Projects</a></li>
-            <li><a href = "#About">About</a></li>
-            <li><a href = "#Contact">Contact</a></li>
-
+      <div className="nav-right">
+        <ul className="nav-links">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
-        </div>
+
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-label="Toggle dark mode"
+          title="Toggle theme"
+        >
+          {theme === "dark" ? "☀️" : "🌙"}
+        </button>
+      </div>
     </nav>
   );
-}   
+}

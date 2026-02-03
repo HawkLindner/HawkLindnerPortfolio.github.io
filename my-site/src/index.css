@@ -12,6 +12,34 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+/* ---------- Theme Tokens (CSS Variables) ---------- */
+:root {
+  --bg: #0b0f17;
+  --text: rgba(255, 255, 255, 0.9);
+  --muted: rgba(255, 255, 255, 0.65);
+  --card: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.10);
+  --link: #8aa2ff;
+}
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --text: #111827;
+  --muted: #4b5563;
+  --card: rgba(17, 24, 39, 0.04);
+  --border: rgba(17, 24, 39, 0.10);
+  --link: #2f5bff;
+}
+
+/* Apply tokens globally */
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: var(--link);
+}
 
 a {
   font-weight: 500;
@@ -24,9 +52,12 @@ a:hover {
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
   min-height: 100vh;
 }
 
@@ -65,4 +96,54 @@ button:focus-visible {
   button {
     background-color: #f9f9f9;
   }
+}
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 1.25rem 2rem;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.nav-links a:hover {
+  opacity: 1;
+}
+
+.logo {
+  height: 36px;
+}
+html {
+  scroll-behavior: smooth;
+}
+.navbar {
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-links a {
+  color: var(--text);
+  opacity: 0.8;
+}
+.nav-links a:hover {
+  opacity: 1;
 }
