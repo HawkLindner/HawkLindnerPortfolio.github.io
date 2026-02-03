@@ -33,13 +33,14 @@ export default function Navbar() {
         <span className="brand-name">Hawk</span>
       </a>
 
-      <div className="nav-right">
+      <div className="pages">
         <ul className="nav-links">
           <li><a href="#projects">Projects</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
-
+      </div>
+      <div className="theme-toggle-container">
         <button
           type="button"
           className="theme-toggle"

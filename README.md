@@ -8,3 +8,6 @@ Documentation
 
 npm run dev
 Need to have npm installed through node
+
+
+56:35 in vid

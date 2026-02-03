@@ -1,4 +1,5 @@
 import Navbar from "./components/NavBar";
+import BackgroundEffect from "./components/BackgroundEffect";
 // import Hero from "./components/Hero";
 // import About from "./components/About";
 // import Projects from "./components/Projects";
@@ -10,6 +11,7 @@ function App() {
   return (
     <>
       <Navbar />
+      <BackgroundEffect />
       <div id="top"></div>
 
       {/* <Hero />
